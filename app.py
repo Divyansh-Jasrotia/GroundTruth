@@ -25,9 +25,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
+
+load_dotenv()
 
 REPO = Path(__file__).resolve().parent
 CONSOLE = REPO / "console"
@@ -179,19 +182,4 @@ def console() -> FileResponse:
         raise HTTPException(status_code=503, detail="console/index.html is missing")
     return FileResponse(index, media_type="text/html")
 
-
-@app.get("/old", include_in_schema=False)
-def old_console() -> FileResponse:
-    old_index = CONSOLE / "old.html"
-    if not old_index.exists():
-        old_index = CONSOLE / "index.html"
-    return FileResponse(old_index, media_type="text/html")
-
-
-@app.get("/new", include_in_schema=False)
-def new_console() -> FileResponse:
-    new_index = CONSOLE / "new.html"
-    if not new_index.exists():
-        new_index = CONSOLE / "index.html"
-    return FileResponse(new_index, media_type="text/html")
 
