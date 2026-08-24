@@ -1,0 +1,44 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*-key.json
+service-account*.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.venv_local/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# node / console
+node_modules/
+console/dist/
+
+# data — large, re-downloadable, and some of it is licence-restricted
+data/raw/
+data/cache/
+# generated demo artefacts - one command regenerates them. The ONE exception is the
+# pre-computed public ranked list: the Dockerfile copies it, so a clone that cannot run the
+# pipeline (no key, no imagery, no cache) must still be able to build the Space. It is the
+# identifier-stripped public payload, checked by scripts/dpg_check.py.
+data/out/*
+!data/out/recommendations.json
+*.parquet
+
+# imagery files - almost always licence-restricted (Google Earth / Maxar / Airbus imagery is
+# copyrighted and may be used with attribution but NOT redistributed). Keep them local. The
+# manifest, and the verdicts computed from them, are what travel - and the deployed Space
+# serves a pre-computed ranked list, so it never needs the images.
+data/imagery/*.png
+data/imagery/*.jpg
+data/imagery/*.jpeg
+data/imagery/*.webp
+data/imagery/*.tif
+
+# os
+Thumbs.db
+desktop.ini

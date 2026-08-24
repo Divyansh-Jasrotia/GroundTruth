@@ -1,0 +1,129 @@
+# Pune - the demo district. Urban, Marathi-primary.
+#
+# EVERYTHING district-specific lives here and nowhere in src/ (spec section 3). S13 proves
+# that mechanically by running a second district and asserting `git diff --stat src/` is empty.
+
+district_id: pune
+display_name: Pune
+state: Maharashtra
+district: Pune
+profile: urban
+
+languages: [mr, hi, en]
+primary_language: mr
+
+centroid_lat: 18.5204
+centroid_lon: 73.8567
+
+# Salt is overridden from .env at runtime. This placeholder is fine for sample data only.
+citizen_ref_salt: pune-sample-salt
+sample_data: true
+
+# ---------------------------------------------------------------------------------------
+# Wards
+# ---------------------------------------------------------------------------------------
+# PROVENANCE - read this before quoting any number from this file.
+wards_source: >-
+  SAMPLE FIGURES, NOT CENSUS DATA. Ward names and approximate coordinates are real Pune
+  localities. Populations and deprivation indices are plausible placeholders chosen to
+  exercise the ranking, NOT published statistics. S2 must replace these with Census/SECC
+  ward figures before any claim is made about real population served.
+
+wards:
+  - {name: Kasba Peth,    population: 42000, deprivation_index: 0.62, lat: 18.5196, lon: 73.8553}
+  - {name: Yerwada,       population: 41000, deprivation_index: 0.60, lat: 18.5510, lon: 73.8830}
+  - {name: Hadapsar,      population: 55000, deprivation_index: 0.55, lat: 18.5089, lon: 73.9260}
+  - {name: Shivajinagar,  population: 28000, deprivation_index: 0.45, lat: 18.5308, lon: 73.8470}
+  - {name: Aundh,         population: 38000, deprivation_index: 0.30, lat: 18.5590, lon: 73.8070}
+  - {name: Kothrud,       population: 33000, deprivation_index: 0.25, lat: 18.5074, lon: 73.8077}
+  - {name: Katraj,        population: 47000, deprivation_index: 0.58, lat: 18.4483, lon: 73.8570}
+  - {name: Warje,         population: 36000, deprivation_index: 0.48, lat: 18.4870, lon: 73.8000}
+  - {name: Dhankawadi,    population: 31000, deprivation_index: 0.52, lat: 18.4640, lon: 73.8560}
+  - {name: Bibvewadi,     population: 34000, deprivation_index: 0.50, lat: 18.4720, lon: 73.8630}
+  - {name: Kondhwa,       population: 52000, deprivation_index: 0.64, lat: 18.4640, lon: 73.8930}
+  - {name: Vishrantwadi,  population: 29000, deprivation_index: 0.47, lat: 18.5680, lon: 73.8760}
+
+# ---------------------------------------------------------------------------------------
+# S3 synthetic demand corpus
+# ---------------------------------------------------------------------------------------
+corpus:
+  size: 5000
+  seed: 20260821
+
+  # PROVENANCE - required field, and deliberately blunt about its current state.
+  distribution_source: >-
+    ASSUMPTION, NOT YET SOURCED. This category mix is a placeholder shaped like a typical
+    Indian urban municipal grievance profile. It MUST be replaced with a published
+    distribution (CPGRAMS category statistics, or a municipal ward-office breakdown) before
+    the pitch claims the corpus is "grounded in published grievance distributions" - spec
+    section 11 permits sample data but not overclaiming about it. Tracked in PROGRESS.md.
+
+  category_distribution:
+    drainage: 0.26
+    water_supply: 0.22
+    road: 0.20
+    sanitation: 0.15
+    street_lighting: 0.10
+    health: 0.07
+
+  # Roughly the language mix of civic complaints in an urban Maharashtra district.
+  # Also a placeholder - see distribution_source.
+  language_distribution:
+    mr: 0.55
+    hi: 0.25
+    en: 0.20
+
+# ---------------------------------------------------------------------------------------
+# Pipeline
+# ---------------------------------------------------------------------------------------
+# Flip a stage to "real" as its side plan lands. A stage set to "real" whose module does not
+# exist yet falls back to its stub and says so, so this can never break the Spine.
+stages:
+  intake: real      # S3 done
+  extract: real     # S4 done
+  cluster: real     # S6 done
+  works: real       # S2 done
+  works_geo: stub   # S5
+  fuse: real        # S7
+  verify: stub      # S9
+  rank: real        # S8
+
+# ---------------------------------------------------------------------------------------
+# S6 clustering
+# ---------------------------------------------------------------------------------------
+cluster:
+  # Single-link cutoff. Two demands closer than this, in the same ward and category, are the
+  # same problem site. 400 m is an urban figure - roughly a walkable block in Pune. A rural
+  # district config should raise it substantially.
+  radius_m: 400
+
+  # The semantic pass is OFF, and that is a measured decision, not a default nobody examined.
+  # `python scripts/eval_clustering.py` sweeps the threshold: no value both recovers two
+  # distinct problems reported from one point AND leaves the geometric cases intact. The best
+  # trade found (tau 0.3) buys +0.747 on that one case and costs -0.344 on clean geometry.
+  # Revisit with sentence embeddings in Horizon B, not with a different cosine cutoff.
+  semantic_split_threshold: null
+  min_shared_tokens: 2
+
+scoring:
+  severity_weight: 1.0
+  deprivation_weight: 1.0
+  population_log_base: 10.0
+  default_cost_inr: 2500000
+  min_cluster_demand: 3
+  # Indicative unit costs. S2/S8 should replace these with real MPLADS averages per category.
+  cost_per_category_inr:
+    drainage: 4500000
+    road: 5000000
+    water_supply: 6000000
+    sanitation: 2000000
+    street_lighting: 1200000
+    health: 8000000
+
+data:
+  # SAMPLE file, structurally faithful to a real MPLADS export. Work IDs are prefixed
+  # SAMPLE- so they cannot be mistaken for real MPLADS work numbers. Replace with a real
+  # hand-downloaded export and this line is the only change needed.
+  mplads_file: data/sample/mplads_pune_SAMPLE.csv
+  local_cache_dir: data/cache
+  duckdb_path: data/cache/groundtruth.duckdb

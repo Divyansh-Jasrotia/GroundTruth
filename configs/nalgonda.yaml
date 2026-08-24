@@ -1,0 +1,173 @@
+# Nalgonda parliamentary constituency, Telangana - THE DEMO CONSTITUENCY.
+#
+# Chosen FROM the data, not before it (spec section 5 / S2.6). See the S2.6 entry in
+# DEVIATIONS.md for the scoring that produced this choice and data/mplads/SOURCE.md for what
+# the works file actually contains.
+#
+# EVERYTHING constituency-specific lives here and nowhere in src/ (spec section 3). S13 proves
+# that mechanically by running a second district and asserting `git diff --stat src/` is empty.
+
+district_id: nalgonda
+display_name: Nalgonda (PC)
+state: Telangana
+district: Suryapet          # 283 of 288 works sit in Suryapet after the 2016 redistricting
+profile: rural
+
+languages: [te, hi, en]
+primary_language: te
+
+# Mean of the 11 geocoded mandal centres below.
+centroid_lat: 16.9535
+centroid_lon: 79.8295
+
+# Salt is overridden from .env at runtime. This placeholder is fine for sample data only.
+citizen_ref_salt: nalgonda-sample-salt
+sample_data: true           # the DEMAND is synthetic; the WORKS are real
+
+# ---------------------------------------------------------------------------------------
+# Wards (here: mandals and towns)
+# ---------------------------------------------------------------------------------------
+# PROVENANCE - read this before quoting any number from this file.
+wards_source: >-
+  COORDINATES ARE REAL, POPULATIONS ARE NOT. Each lat/lon below was resolved from
+  OpenStreetMap via Nominatim against the mandal/town names that appear in the real MPLADS
+  works file, and is reproducible. The population and deprivation_index figures are
+  PLACEHOLDERS chosen to exercise the ranking - they are NOT Census or SECC figures and must
+  be replaced before any claim is made about real population served. Two known geocoding
+  imprecisions: "Ananthagiri" resolved to a locality inside Kodad mandal, and "Mellacheruvu"
+  resolved into Garidepalli mandal. A twelfth unit, Chilkur (9 works), could not be resolved
+  by Nominatim at all and was left out rather than given an invented coordinate.
+
+wards:
+  - {name: Kodad,          population: 45000, deprivation_index: 0.52, lat: 16.9948, lon: 79.9750}
+  - {name: Huzurnagar,     population: 38000, deprivation_index: 0.55, lat: 16.9004, lon: 79.8746}
+  - {name: Mattampally,    population: 31000, deprivation_index: 0.61, lat: 16.7827, lon: 79.8563}
+  - {name: Nereducherla,   population: 29000, deprivation_index: 0.58, lat: 16.8871, lon: 79.6934}
+  - {name: Palakeedu,      population: 22000, deprivation_index: 0.64, lat: 16.8002, lon: 79.7056}
+  - {name: Ananthagiri,    population: 19000, deprivation_index: 0.60, lat: 16.9990, lon: 79.9518}
+  - {name: Mellacheruvu,   population: 26000, deprivation_index: 0.57, lat: 16.9196, lon: 79.8193}
+  - {name: Mothey,         population: 24000, deprivation_index: 0.62, lat: 17.1689, lon: 79.8031}
+  - {name: Munagala,       population: 21000, deprivation_index: 0.59, lat: 17.0514, lon: 79.8357}
+  - {name: Nadigudem,      population: 20000, deprivation_index: 0.63, lat: 17.0891, lon: 79.8677}
+  - {name: Garidepally,    population: 18000, deprivation_index: 0.60, lat: 16.8954, lon: 79.7420}
+
+# ---------------------------------------------------------------------------------------
+# S3 synthetic demand corpus
+# ---------------------------------------------------------------------------------------
+corpus:
+  size: 5000
+  seed: 20260821
+
+  # PROVENANCE - required field, and deliberately blunt about its current state.
+  distribution_source: >-
+    ASSUMPTION, PARTLY ANCHORED. Unlike the Pune config's mix, this one is shaped to the
+    sanctioned-works profile of this actual constituency - 230 of 288 works are roads - on the
+    reasoning that what an MP funds is a weak proxy for what constituents ask for. It is a
+    PROXY, not a measurement: no published grievance distribution for Nalgonda was found. Do
+    not claim the corpus is "grounded in published grievance statistics". Rural weighting
+    (roads and water above drainage) reflects the constituency profile, not a source.
+
+  category_distribution:
+    road: 0.30
+    water_supply: 0.24
+    drainage: 0.14
+    sanitation: 0.14
+    street_lighting: 0.10
+    health: 0.08
+
+  # Rural Telangana. Telugu-dominant, with the Hindi and English that appear in written
+  # complaints. Also an assumption - see distribution_source.
+  language_distribution:
+    te: 0.72
+    hi: 0.10
+    en: 0.18
+
+# ---------------------------------------------------------------------------------------
+# Pipeline
+# ---------------------------------------------------------------------------------------
+stages:
+  intake: real      # S3
+  extract: real     # S4
+  cluster: real     # S6
+  works: real       # S2 - and here it loads REAL MPLADS records, not a sample
+  works_geo: real   # S5 done
+  fuse: real        # S7 done
+  verify: real      # S9 - curated imagery present
+  rank: real        # S8 done
+
+# ---------------------------------------------------------------------------------------
+# S6 clustering
+# ---------------------------------------------------------------------------------------
+cluster:
+  # 400 m is an urban block. This is a RURAL constituency of mandals and villages that are
+  # kilometres apart, so the cutoff is raised accordingly - two complaints 800 m apart in the
+  # same village are the same problem site here.
+  radius_m: 1200
+  # Off, and measured - see DEVIATIONS.md and scripts/eval_clustering.py.
+  semantic_split_threshold: null
+  min_shared_tokens: 2
+
+# ---------------------------------------------------------------------------------------
+# S5 works geocoding
+# ---------------------------------------------------------------------------------------
+geocode:
+  # A work below this confidence is location_uncertain and is EXCLUDED from S9. It is never
+  # given a guessed coordinate: a confident verdict about a road that was never there is far
+  # worse than an honest gap.
+  min_confidence: 0.6
+  # The constituency is roughly 70 km across. Anything farther from the centroid than this is
+  # Nominatim matching a same-named village somewhere else in India, which it does readily.
+  max_km_from_centroid: 60
+  # This constituency straddles two districts after the 2016 redistricting, so an OSM result
+  # naming either one is legitimate.
+  expect_districts: [Suryapet, Nalgonda]
+
+# ---------------------------------------------------------------------------------------
+# S9 delivery evidence - THE DIFFERENTIATOR
+# ---------------------------------------------------------------------------------------
+imagery:
+  # 'none' is the honest default and it is why `verify` is still set to stub above.
+  #
+  # `python scripts/eval_verification.py` computes the reason and it is not a small one:
+  # of 283 works, 53 were actually sanctioned and 52 are of a visually verifiable class -
+  # but ZERO of them are large enough to resolve in ANY free dated imagery. The median
+  # candidate needs 1.2 m/pixel; the best free dated source (Sentinel-2) is 10 m/pixel,
+  # about 9x too coarse. At sub-metre resolution all 52 become checkable.
+  #
+  # That is a property of MPLADS, which funds small works everywhere, not of this
+  # constituency - so no district switch fixes it.
+  #
+  # To make the differentiator real: curate 3-6 sub-metre before/after pairs following
+  # data/imagery/README.md, set provider to `curated`, and flip `verify` to `real` above.
+  # Those two lines are the whole change.
+  provider: curated
+  manifest_path: data/imagery/manifest.json
+
+scoring:
+  severity_weight: 1.0
+  deprivation_weight: 1.0
+  population_log_base: 10.0
+  default_cost_inr: 400000
+  min_cluster_demand: 3
+
+  # SOURCED, unlike the Pune table. These are the MEDIAN sanctioned amounts per work class in
+  # this constituency's own 288 real MPLADS records:
+  #     road 400,000 (n=230) | building 400,000 (n=27) | drain 400,000 (n=8)
+  #     street_light 400,000 (n=5) | pipeline 400,000 (n=3) | borewell 150,000 (n=6)
+  # The striking part is that they are FLAT. MPLADS funds works in near-uniform ~Rs 4 lakh
+  # increments, so cost carries almost no signal between categories here - which is worth
+  # knowing, because the cost-domination problem seen on Pune was an artefact of that config's
+  # INVENTED 6.7x cost spread, not of the spec formula. See PROGRESS.md.
+  cost_per_category_inr:
+    road: 400000
+    drainage: 400000
+    water_supply: 400000
+    sanitation: 400000
+    street_lighting: 400000
+    health: 400000
+
+data:
+  # REAL MPLADS records - ODbL, see data/mplads/SOURCE.md. Not a sample file.
+  mplads_file: data/mplads/nalgonda_works.csv
+  local_cache_dir: data/cache
+  duckdb_path: data/cache/groundtruth.duckdb

@@ -1,0 +1,48 @@
+{
+  "provider": "Google Earth Pro (Airbus / Maxar / CNES imagery)",
+
+  "resolution_m": 0.7,
+
+  "licence": "Google Earth imagery, (c) 2026 Airbus / Maxar Technologies / CNES. Used with the on-image attribution intact. NOT redistributed - the image files are gitignored and stay local; only the manifest and the resulting verdicts are committed.",
+
+  "truth_provenance": "Labels were set by Ranvir Makkee (a person) on 2026-08-23 after looking at both images of every pair, and independently by Claude (an AI model) earlier the same day from 2x crops around the pin. Both reviews returned 'unclear' on all four: at sub-metre resolution neither could distinguish a newly laid 3.5 m village lane from a dry-season dirt lane across two different sensors, and the pin is a village centroid (the register names the village, not the road), so even a visible new lane could not be attributed to this sanction. This is desk review of screenshots, NOT a site visit. vision_accuracy therefore remains NOT MEASURED. A visit, a site photo, or someone who knows the village is what would change that.",
+
+  "pairs": [
+    {
+      "work_id": "WS/MP771/2023-2024/35738",
+      "before_uri": "data/imagery/35738_before.png",
+      "before_date": "2022-06-07",
+      "after_uri": "data/imagery/35738_after.png",
+      "after_date": "2025-05-18",
+      "truth": "unclear",
+      "note": "Mattampally village, Mattampally mandal. Rs 5 lakh road, the largest in the register, sanctioned 2023-10-11; the pair brackets it by 16 months before and 19 months after. Same frame both dates (eye alt 423 m, pin at the same screen position). Before is Maxar, after is Airbus: different sensors, different colour balance, so lane TONE cannot be compared. Labeller saw no lane change from dirt to a sharp-edged paved surface near the pin; the pin is the village centroid, not the road."
+    },
+    {
+      "work_id": "WS/MP771/2023-2024/61012",
+      "before_uri": "data/imagery/61012_before.png",
+      "before_date": "2021-08-07",
+      "after_uri": "data/imagery/61012_after.png",
+      "after_date": "2025-02-14",
+      "truth": "unclear",
+      "note": "Nereducherla village, Nereducherla mandal. Sanctioned 2023-12-12. Same frame both dates (eye alt 447 m). KNOWN WEAKNESSES: before image is 28 months before the sanction (Google Earth offers nothing later for this village), and it is wet-season Maxar against dry-season Airbus, so every lane reads red in one and pale in the other regardless of surface. A large compound NW of the pin was cleared and walled between the dates, which is construction but not a road. The pin is the village centroid."
+    },
+    {
+      "work_id": "WS/MP771/2023-2024/56499",
+      "before_uri": "data/imagery/56499_before.png",
+      "before_date": "2022-12-22",
+      "after_uri": "data/imagery/56499_after.png",
+      "after_date": "2025-01-31",
+      "truth": "unclear",
+      "note": "Village in Kodad mandal. The one work in this set the portal lists as Sanctioned rather than Completed. Sanctioned 2023-12-05; before image is 12 months prior, after is 14 months later - the tightest bracket in the set, and both dates are dry season. Same frame (eye alt 475 m). Still Maxar vs Airbus. Several lanes in the village core read paler in the after image, but so do lanes everywhere else in the Airbus frames, so the labeller could not separate a paved surface from sensor rendering. The pin is the village centroid."
+    },
+    {
+      "work_id": "WS/MP771/2023-2024/56892",
+      "before_uri": "data/imagery/56892_before.png",
+      "before_date": "2019-03-06",
+      "after_uri": "data/imagery/56892_after.png",
+      "after_date": "2025-02-16",
+      "truth": "unclear",
+      "note": "Mothey village, Mothey mandal. Sanctioned 2023-12-05. RECAPTURED 2026-08-23 in the same frame (eye alt 473 m) - this fixes the 730 m offset of the first attempt, kept locally as 56892_*_v1_offset_frame.png. The before image is STILL 2019-03-06: Google Earth's time slider set to 12/2022 renders the 2019 image, so nothing dated between 2019 and the sanction exists for this village. Anything built 2019-2023 is therefore indistinguishable from this work. A large white-roofed building appeared NW of the pin between the dates; the lanes did not visibly change surface. Work WS/MP771/2023-2024/56890 (same amount, same date) geocodes to the same pin, so the same pair applies to it; it is deliberately NOT listed twice, to avoid one pair counting as two."
+    }
+  ]
+}

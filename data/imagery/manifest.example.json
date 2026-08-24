@@ -1,0 +1,32 @@
+{
+  "_comment": "COPY THIS TO manifest.json AND EDIT. Delete the _comment keys, they are ignored anyway. Validate with: python scripts/check_imagery.py",
+
+  "provider": "Bhuvan (ISRO)",
+  "_comment_provider": "Whatever you actually used. Appears in the why-panel and the DPG package.",
+
+  "resolution_m": 0.5,
+  "_comment_resolution": "REQUIRED. Metres per pixel of the imagery you downloaded. This feeds the detectability guard - it is not decoration. Get it wrong high and the system will claim to see things it cannot. If the source does not state it, do not guess: measure a known object (a cricket pitch is 20.12 m, a standard road lane is ~3.5 m) and divide by the pixels it spans.",
+
+  "licence": "Bhuvan / NRSC terms - free for non-commercial use, attribution required",
+  "_comment_licence": "Recorded in the DPG package and the console footer. Do not commit imagery whose licence forbids redistribution - reference it by URL instead.",
+
+  "pairs": [
+    {
+      "work_id": "WS/MP771/2023-2024/61012",
+      "_comment_work_id": "MUST match a work_id in data/mplads/nalgonda_works.csv exactly. Run check_imagery.py and it will tell you if it does not.",
+
+      "before_uri": "data/imagery/61012_before.png",
+      "before_date": "2023-06-01",
+      "_comment_before": "Dated BEFORE the sanction date of that work. Check the sanction date in the CSV.",
+
+      "after_uri": "data/imagery/61012_after.png",
+      "after_date": "2024-11-02",
+      "_comment_after": "Dated AFTER the work was reported complete. The pair must BRACKET the sanction date or it is rejected automatically - an 'after' image taken before the money was sanctioned proves nothing.",
+
+      "note": "cloud-free on both dates; same season to avoid crop-cycle confusion",
+
+      "truth": "not_built",
+      "_comment_truth": "OPTIONAL but valuable: 'built' or 'not_built', your own honest judgement from looking at the two images. Only read by scripts/eval_verification.py to score the model against you. The pipeline NEVER sees it - a verifier that can see the answer is not a verifier. With 3+ labelled pairs you get a real accuracy number instead of NOT MEASURED."
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "LocationRef": {
+      "description": "Where something is. Ward is the public granularity ceiling (spec section 6).",
+      "properties": {
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "district": {
+          "title": "District",
+          "type": "string"
+        },
+        "block": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block"
+        },
+        "ward": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ward"
+        },
+        "locality_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locality Text"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "geo_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Geo Confidence",
+          "type": "number"
+        },
+        "location_uncertain": {
+          "default": false,
+          "title": "Location Uncertain",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "district"
+      ],
+      "title": "LocationRef",
+      "type": "object"
+    }
+  },
+  "description": "One MPLADS (or comparable scheme) work record.\n\nMPLADS publishes work name, work number, district, agency, sanctioned amount and status,\nbut NO coordinates - location exists only as free text inside `work_name_raw`. S5 parses\nand geocodes it; until then `location.location_uncertain` stays True.",
+  "properties": {
+    "work_id": {
+      "title": "Work Id",
+      "type": "string"
+    },
+    "scheme": {
+      "default": "MPLADS",
+      "title": "Scheme",
+      "type": "string"
+    },
+    "work_name_raw": {
+      "title": "Work Name Raw",
+      "type": "string"
+    },
+    "district": {
+      "title": "District",
+      "type": "string"
+    },
+    "implementing_agency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Implementing Agency"
+    },
+    "sanctioned_amount_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sanctioned Amount Inr"
+    },
+    "sanction_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sanction Date"
+    },
+    "reported_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Status as CLAIMED by the portal - not verified.",
+      "title": "Reported Status"
+    },
+    "work_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Work Class"
+    },
+    "work_class_basis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Why this work was given this class. Surfaces in the why-panel because the class decides whether a delivery verdict may be claimed at all (spec section 11).",
+      "title": "Work Class Basis"
+    },
+    "location": {
+      "$ref": "#/$defs/LocationRef"
+    }
+  },
+  "required": [
+    "work_id",
+    "work_name_raw",
+    "district",
+    "location"
+  ],
+  "title": "SanctionedWork",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundtruth.dev/schema/0.1.0/sanctioned_work.schema.json"
+}

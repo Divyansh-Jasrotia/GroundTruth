@@ -1,0 +1,19 @@
+[project]
+name = "groundtruth"
+version = "0.1.0"
+description = "Citizen demand to ranked, delivery-aware project recommendations"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+groundtruth = ["fixtures/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]  # "." so tests can import app.py (the S11 service) directly

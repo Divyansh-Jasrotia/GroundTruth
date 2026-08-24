@@ -1,0 +1,36 @@
+# Demo config - all stages stubbed. Used by S1 tests and as the always-green smoke path.
+district_id: demo
+display_name: Demo District
+state: Maharashtra
+district: Pune
+profile: urban
+
+languages: [mr, hi, en]
+primary_language: mr
+
+citizen_ref_salt: stub-scenario-salt
+sample_data: true
+
+# Every stage stubbed. As side plans land, flip entries to "real" in the district configs.
+stages:
+  intake: stub
+  extract: stub
+  cluster: stub
+  works: stub
+  works_geo: stub
+  fuse: stub
+  verify: stub
+  rank: stub
+
+scoring:
+  severity_weight: 1.0
+  deprivation_weight: 1.0
+  population_log_base: 10.0
+  default_cost_inr: 2500000
+  min_cluster_demand: 3
+  cost_per_category_inr:
+    drainage: 4500000
+    road: 5000000
+    water_supply: 6000000
+    sanitation: 2000000
+    street_lighting: 1200000

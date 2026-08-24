@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "DemandCategory": {
+      "enum": [
+        "drainage",
+        "road",
+        "water_supply",
+        "sanitation",
+        "street_lighting",
+        "health",
+        "education",
+        "electricity",
+        "public_transport",
+        "other"
+      ],
+      "title": "DemandCategory",
+      "type": "string"
+    },
+    "LocationRef": {
+      "description": "Where something is. Ward is the public granularity ceiling (spec section 6).",
+      "properties": {
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "district": {
+          "title": "District",
+          "type": "string"
+        },
+        "block": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block"
+        },
+        "ward": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ward"
+        },
+        "locality_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locality Text"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "geo_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Geo Confidence",
+          "type": "number"
+        },
+        "location_uncertain": {
+          "default": false,
+          "title": "Location Uncertain",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "district"
+      ],
+      "title": "LocationRef",
+      "type": "object"
+    }
+  },
+  "description": "Output of S6, enriched by S7. A place-and-problem with demand behind it.",
+  "properties": {
+    "cluster_id": {
+      "title": "Cluster Id",
+      "type": "string"
+    },
+    "location": {
+      "$ref": "#/$defs/LocationRef"
+    },
+    "category": {
+      "$ref": "#/$defs/DemandCategory"
+    },
+    "record_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Record Ids",
+      "type": "array"
+    },
+    "demand_count": {
+      "default": 0,
+      "title": "Demand Count",
+      "type": "integer"
+    },
+    "mean_severity": {
+      "default": 0.0,
+      "title": "Mean Severity",
+      "type": "number"
+    },
+    "distinct_months": {
+      "default": 0,
+      "description": "Months with 1+ demand - persistence.",
+      "title": "Distinct Months",
+      "type": "integer"
+    },
+    "population_served": {
+      "default": 0,
+      "title": "Population Served",
+      "type": "integer"
+    },
+    "deprivation_index": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Deprivation Index",
+      "type": "number"
+    },
+    "infra_indicator": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Infra Indicator"
+    },
+    "related_work_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Work Ids",
+      "type": "array"
+    },
+    "estimated_cost_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Cost Inr"
+    },
+    "is_sample_data": {
+      "default": false,
+      "title": "Is Sample Data",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cluster_id",
+    "location",
+    "category"
+  ],
+  "title": "DemandCluster",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundtruth.dev/schema/0.1.0/demand_cluster.schema.json"
+}

@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "DeliveryStatus": {
+      "description": "Outcome of the delivery-evidence layer (spec section 4).\n\nThe distinction that IS the product: a ward whose problem persists AFTER money was\nsanctioned is not \"already covered\". It is funded-but-undelivered, and it rises.",
+      "enum": [
+        "no_prior_sanction",
+        "delivered_resolved",
+        "delivered_persists",
+        "not_visible_persists",
+        "unknown"
+      ],
+      "title": "DeliveryStatus",
+      "type": "string"
+    }
+  },
+  "description": "Output of S9. Why we believe a sanctioned work was or was not delivered.",
+  "properties": {
+    "work_id": {
+      "title": "Work Id",
+      "type": "string"
+    },
+    "class_supported": {
+      "description": "False for drains/culverts etc. If False, status MUST be UNKNOWN.",
+      "title": "Class Supported",
+      "type": "boolean"
+    },
+    "status": {
+      "$ref": "#/$defs/DeliveryStatus"
+    },
+    "work_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Work Class"
+    },
+    "imagery_before_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Imagery Before Uri"
+    },
+    "imagery_after_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Imagery After Uri"
+    },
+    "imagery_before_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Imagery Before Date"
+    },
+    "imagery_after_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Imagery After Date"
+    },
+    "imagery_provider": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Imagery Provider"
+    },
+    "vision_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vision Model"
+    },
+    "reasoning": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reasoning"
+    },
+    "confidence": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "citizen_photo_record_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Citizen Photo Record Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "work_id",
+    "class_supported",
+    "status"
+  ],
+  "title": "DeliveryEvidence",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundtruth.dev/schema/0.1.0/delivery_evidence.schema.json"
+}

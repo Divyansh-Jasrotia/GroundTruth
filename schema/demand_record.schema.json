@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "Channel": {
+      "enum": [
+        "whatsapp",
+        "ivr",
+        "web",
+        "photo_upload"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "DemandCategory": {
+      "enum": [
+        "drainage",
+        "road",
+        "water_supply",
+        "sanitation",
+        "street_lighting",
+        "health",
+        "education",
+        "electricity",
+        "public_transport",
+        "other"
+      ],
+      "title": "DemandCategory",
+      "type": "string"
+    },
+    "EvidenceType": {
+      "enum": [
+        "text",
+        "voice",
+        "photo"
+      ],
+      "title": "EvidenceType",
+      "type": "string"
+    },
+    "LocationRef": {
+      "description": "Where something is. Ward is the public granularity ceiling (spec section 6).",
+      "properties": {
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "district": {
+          "title": "District",
+          "type": "string"
+        },
+        "block": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block"
+        },
+        "ward": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ward"
+        },
+        "locality_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locality Text"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "geo_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Geo Confidence",
+          "type": "number"
+        },
+        "location_uncertain": {
+          "default": false,
+          "title": "Location Uncertain",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "district"
+      ],
+      "title": "LocationRef",
+      "type": "object"
+    }
+  },
+  "description": "THE open schema (spec section 6). One citizen request, structured.\n\nAny state should be able to publish demand data in this format without adopting our code.",
+  "properties": {
+    "schema_version": {
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "title": "Record Id",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "channel": {
+      "$ref": "#/$defs/Channel"
+    },
+    "evidence_type": {
+      "$ref": "#/$defs/EvidenceType"
+    },
+    "source_language": {
+      "description": "BCP-47 / ISO 639 code, for example mr, hi, ta",
+      "title": "Source Language",
+      "type": "string"
+    },
+    "citizen_ref": {
+      "description": "HASHED. Raw phone numbers must never appear here.",
+      "title": "Citizen Ref",
+      "type": "string"
+    },
+    "raw_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Text"
+    },
+    "text_normalised_en": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text Normalised En"
+    },
+    "media_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Media Uri"
+    },
+    "category": {
+      "$ref": "#/$defs/DemandCategory"
+    },
+    "severity": {
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Severity",
+      "type": "integer"
+    },
+    "location": {
+      "$ref": "#/$defs/LocationRef"
+    },
+    "extraction_confidence": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Extraction Confidence",
+      "type": "number"
+    },
+    "extraction_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extraction Model"
+    },
+    "is_sample_data": {
+      "default": false,
+      "description": "Spec section 11: synthetic corpus MUST be labelled wherever it surfaces.",
+      "title": "Is Sample Data",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "record_id",
+    "received_at",
+    "channel",
+    "evidence_type",
+    "source_language",
+    "citizen_ref",
+    "category",
+    "severity",
+    "location"
+  ],
+  "title": "DemandRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundtruth.dev/schema/0.1.0/demand_record.schema.json"
+}

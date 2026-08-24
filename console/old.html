@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundTruth — constituency planning console (Original UI)</title>
+<!-- Pinned + Subresource Integrity: a compromised CDN must not be able to swap the script
+     under a page that presents government spending records. -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2b313d;
+    --ink:#e7eaf0; --muted:#98a2b3; --accent:#5b9dff;
+    --flag:#e0533d; --ok:#2f9e6b; --warn:#c98a2b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--accent)}
+  #banner{background:#7a3b12;color:#fff;padding:8px 16px;font-size:12.5px;
+          border-bottom:1px solid #000}
+  #banner b{color:#ffd9a8}
+  #shell{display:grid;grid-template-columns:380px 1fr 400px;height:calc(100vh - 37px)}
+  #list,#why{overflow-y:auto;background:var(--panel);border-right:1px solid var(--line)}
+  #why{border-right:none;border-left:1px solid var(--line)}
+  #map{height:100%}
+  header.sec{padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;
+             background:var(--panel);z-index:5}
+  header.sec h1{margin:0;font-size:15px;letter-spacing:.2px}
+  header.sec p{margin:3px 0 0;color:var(--muted);font-size:12px}
+  .item{padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+  .item:hover{background:var(--panel2)}
+  .item.sel{background:#20293a;border-left:3px solid var(--accent);padding-left:13px}
+  .rank{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+  .title{font-weight:600;margin:2px 0 4px}
+  .meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .flag{display:inline-block;background:var(--flag);color:#fff;font-size:10.5px;
+        font-weight:700;padding:1px 6px;border-radius:3px;letter-spacing:.4px}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);
+        color:var(--muted);font-size:11px;padding:1px 7px;border-radius:10px}
+  #why .block{padding:12px 16px;border-bottom:1px solid var(--line)}
+  #why h2{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.9px;
+          color:var(--muted)}
+  .quote{background:var(--panel2);border-left:2px solid var(--line);padding:7px 10px;
+         margin:0 0 7px;border-radius:0 4px 4px 0}
+  .quote .orig{font-size:13.5px}
+  .quote .gloss{color:var(--muted);font-size:12px;margin-top:3px}
+  .quote .tag{color:var(--muted);font-size:11px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  td{padding:3px 0;vertical-align:top}
+  td.k{color:var(--muted);padding-right:10px;white-space:nowrap}
+  .sanction{border-top:1px solid var(--line);padding:7px 0;font-size:12px}
+  .sanction code{font-size:11px;color:var(--muted)}
+  .caveat{background:#2a2114;border:1px solid #4a3a1e;color:#e8d5b0;font-size:12px;
+          padding:7px 9px;border-radius:4px;margin-bottom:6px}
+  .empty{padding:40px 16px;color:var(--muted);text-align:center}
+  .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+           background:var(--panel2);padding:8px;border-radius:4px;color:var(--muted);
+           overflow-x:auto}
+  .legend{position:absolute;z-index:500;right:12px;bottom:12px;background:rgba(23,26,33,.94);
+          border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:11.5px}
+  .legend div{display:flex;align-items:center;gap:7px;margin:2px 0}
+  .dot{width:11px;height:11px;border-radius:50%;border:1px solid #0008}
+</style>
+</head>
+<body>
+<div id="banner">Loading…</div>
+<div id="shell">
+  <section id="list"><header class="sec"><h1>Ranked projects</h1><p id="listsub"></p></header></section>
+  <div style="position:relative"><div id="map"></div><div class="legend" id="legend"></div></div>
+  <aside id="why"><header class="sec"><h1>Why this ranked</h1><p>Select a project.</p></header>
+    <div class="empty">Every recommendation traces to citizen evidence.<br>Click one to see it.</div>
+  </aside>
+</div>
+<script>
+const STATUS_COLOUR = {
+  not_visible_persists:'#e0533d', delivered_persists:'#c98a2b',
+  delivered_resolved:'#2f9e6b', no_prior_sanction:'#5b9dff', unknown:'#8892a4'
+};
+const STATUS_LABEL = {
+  not_visible_persists:'FUNDED BUT UNDELIVERED', delivered_persists:'delivered, problem persists',
+  delivered_resolved:'delivered, resolved', no_prior_sanction:'no prior sanction',
+  unknown:'not assessed'
+};
+const inr = n => n==null ? '—'
+  : n>=1e7 ? '₹'+(n/1e7).toFixed(2)+' cr'
+  : n>=1e5 ? '₹'+(n/1e5).toFixed(2)+' L' : '₹'+Math.round(n).toLocaleString('en-IN');
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let DATA=null, map=null, markers={}, selected=null;
+
+function banner(p){
+  const bits=[];
+  if(p.demand_is_sample_data) bits.push('<b>SAMPLE DATA</b> — citizen demand is synthetic and labelled as such.');
+  bits.push('Sanctioned works are <b>real MPLADS records</b> (ODbL).');
+  if(!p.delivery_verified) bits.push('<b>Delivery verdicts are stub placeholders</b> — no imagery was analysed.');
+  else {
+    bits.push(`<b>Delivery verdicts</b>: ${p.delivery_assessed??0} of ${p.works_total??'?'} works were assessed against ${esc(p.imagery_provider||'curated imagery')} by ${esc(p.vision_model||'a vision model')}; every other work is <b>not assessed</b>, and a verdict is an AI reading of two images, not a site visit.`);
+    if(p.label_review) bits.push(esc(p.label_review));
+    if(p.label_provenance) bits.push(`<span title="${esc(p.label_provenance)}" style="text-decoration:underline dotted;cursor:help">who labelled, and how</span>`);
+  }
+  if(p.stubbed_stages?.length) bits.push('Stubbed stages: '+esc(p.stubbed_stages.join(', '))+'.');
+  document.getElementById('banner').innerHTML = bits.join(' ');
+}
+
+function renderList(){
+  const el=document.getElementById('list');
+  el.querySelectorAll('.item').forEach(n=>n.remove());
+  DATA.recommendations.forEach(r=>{
+    const flagged = r.delivery_status==='not_visible_persists';
+    const d=document.createElement('div');
+    d.className='item'; d.dataset.id=r.recommendation_id;
+    d.innerHTML=`<div class="rank">#${r.rank}</div>
+      <div class="title">${esc(r.project_title)}</div>
+      ${flagged?'<div style="margin-bottom:5px"><span class="flag">FUNDED BUT UNDELIVERED</span></div>':''}
+      <div class="meta"><span>${inr(r.estimated_cost_inr)}</span>
+        <span>${(r.population_served||0).toLocaleString('en-IN')} people</span>
+        <span class="pill">${esc(r.category.replace(/_/g,' '))}</span></div>`;
+    d.onclick=()=>select(r.recommendation_id,true);
+    el.appendChild(d);
+  });
+  document.getElementById('listsub').textContent =
+    `${DATA.recommendations.length} projects · ${DATA.district.display_name}`;
+}
+
+function renderMap(){
+  const c=DATA.district.centroid;
+  map=L.map('map').setView([c[0]||20,c[1]||78],11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  const bounds=[];
+  DATA.recommendations.forEach(r=>{
+    if(!r.map_point) return;
+    bounds.push(r.map_point);
+    const m=L.circleMarker(r.map_point,{
+      radius: 6+Math.min(14, Math.sqrt(Math.max(r.score,0))/6),
+      color:'#0b0d11', weight:1,
+      fillColor: STATUS_COLOUR[r.delivery_status]||'#8892a4', fillOpacity:.85
+    }).addTo(map);
+    m.on('click',()=>select(r.recommendation_id,false));
+    m.bindTooltip(`#${r.rank} ${r.project_title}`);
+    markers[r.recommendation_id]=m;
+  });
+  const fit=()=>{ map.invalidateSize(); if(bounds.length) map.fitBounds(bounds,{padding:[45,45]}); };
+  fit(); window.addEventListener('load',fit);
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(()=>{const e=document.getElementById('map');
+      if(e.clientWidth>0&&e.clientHeight>0){ro.disconnect();fit();}});
+    ro.observe(document.getElementById('map'));
+  }
+  document.getElementById('legend').innerHTML = Object.keys(STATUS_LABEL).map(k=>
+    `<div><span class="dot" style="background:${STATUS_COLOUR[k]}"></span>${esc(STATUS_LABEL[k])}</div>`
+  ).join('');
+}
+
+function select(id, pan){
+  selected=id;
+  document.querySelectorAll('.item').forEach(n=>n.classList.toggle('sel', n.dataset.id===id));
+  const r=DATA.recommendations.find(x=>x.recommendation_id===id);
+  if(!r) return;
+  if(pan && r.map_point && map) map.setView(r.map_point, Math.max(map.getZoom(),13));
+  if(markers[id]) markers[id].openTooltip();
+  renderWhy(r);
+  document.getElementById('why').scrollTop=0;
+}
+
+function renderWhy(r){
+  const w=r.why, b=w.score_breakdown, dw=w.demographic_weighting||{};
+  const ev=(w.citizen_evidence||[]).map(e=>`
+    <div class="quote"><div class="orig">${esc(e.excerpt)}</div>
+      ${e.excerpt_en&&e.excerpt_en!==e.excerpt?`<div class="gloss">${esc(e.excerpt_en)}</div>`:''}
+      <div class="tag">${esc(e.language)} · ${esc(e.channel)} · ${esc(e.month)}</div></div>`).join('')
+    || '<p style="color:var(--muted)">No excerpts available.</p>';
+
+  const sanctions=(w.past_sanctions||[]).map(s=>`
+    <div class="sanction">
+      <div><code>${esc(s.work_id)}</code> · ${inr(s.sanctioned_amount_inr)} · ${esc(s.sanction_date||'no date')}</div>
+      <div>${esc(s.work_name).slice(0,110)}</div>
+      <div style="color:var(--muted)">portal claims <b>${esc(s.portal_claimed_status)}</b> →
+        assessed <b>${esc(s.assessed_delivery_status)}</b>
+        ${s.assessment_withheld?' <span class="pill">verdict withheld</span>':''}
+        ${s.answers_this_demand===false?' <span class="pill">different need</span>':''}</div>
+    </div>`).join('') || '<p style="color:var(--muted)">No prior sanction recorded in this ward.</p>';
+
+  document.getElementById('why').innerHTML = `
+    <header class="sec"><h1>#${r.rank} ${esc(r.project_title)}</h1>
+      <p>${esc(STATUS_LABEL[r.delivery_status]||r.delivery_status)}</p></header>
+    ${w.caveats?.length?`<div class="block"><h2>Read this first</h2>
+      ${w.caveats.map(c=>`<div class="caveat">${esc(c)}</div>`).join('')}</div>`:''}
+    <div class="block"><h2>Justification</h2><p>${esc(w.justification_text||r.justification||'—')}</p></div>
+    <div class="block"><h2>Citizen evidence (${(w.citizen_evidence||[]).length} of ${dw.demand_count||'?'} reports)</h2>${ev}</div>
+    <div class="block"><h2>Why it scored this way</h2>
+      <div class="formula">score = need ${b.need.toFixed(2)} × persistence ${b.persistence.toFixed(2)}
+ × delivery ${b.delivery_multiplier.toFixed(1)} ÷ cost ${inr(b.estimated_cost_inr)}
+      = ${b.final_score.toFixed(2)}</div>
+      <table>
+        <tr><td class="k">population served</td><td>${(dw.population_served||0).toLocaleString('en-IN')}</td></tr>
+        <tr><td class="k">deprivation index</td><td>${(dw.deprivation_index??0).toFixed(2)}</td></tr>
+        <tr><td class="k">mean severity</td><td>${(dw.mean_severity??0).toFixed(2)} / 5</td></tr>
+        <tr><td class="k">months with demand</td><td>${dw.distinct_months_with_demand??'—'}</td></tr>
+        <tr><td class="k">total reports</td><td>${dw.demand_count??'—'}</td></tr>
+      </table></div>
+    <div class="block"><h2>What this ward already received</h2>${sanctions}</div>`;
+}
+
+fetch('recommendations.json').then(r=>{
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}).then(d=>{
+  DATA=d; banner(d.provenance||{}); renderList(); renderMap();
+  if(d.recommendations.length) select(d.recommendations[0].recommendation_id,false);
+}).catch(e=>{
+  document.getElementById('banner').innerHTML =
+    'Could not load <b>recommendations.json</b> ('+esc(e.message)+'). '+
+    'Generate it with <b>python scripts/export_console_data.py</b> and serve this folder over HTTP.';
+});
+</script>
+</body>
+</html>

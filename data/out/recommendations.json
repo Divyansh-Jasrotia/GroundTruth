@@ -1,0 +1,4884 @@
+{
+ "district": {
+  "id": "nalgonda",
+  "display_name": "Nalgonda (PC)",
+  "state": "Telangana",
+  "district": "Suryapet",
+  "profile": "rural",
+  "centroid": [
+   16.9535,
+   79.8295
+  ],
+  "primary_language": "te"
+ },
+ "provenance": {
+  "demand_is_sample_data": true,
+  "works_source": "MPLADS register (ODbL) - real government records",
+  "wards_source": "COORDINATES ARE REAL, POPULATIONS ARE NOT. Each lat/lon below was resolved from OpenStreetMap via Nominatim against the mandal/town names that appear in the real MPLADS works file, and is reproducible. The population and deprivation_index figures are PLACEHOLDERS chosen to exercise the ranking - they are NOT Census or SECC figures and must be replaced before any claim is made about real population served. Two known geocoding imprecisions: \"Ananthagiri\" resolved to a locality inside Kodad mandal, and \"Mellacheruvu\" resolved into Garidepalli mandal. A twelfth unit, Chilkur (9 works), could not be resolved by Nominatim at all and was left out rather than given an invented coordinate.",
+  "corpus_distribution_source": "ASSUMPTION, PARTLY ANCHORED. Unlike the Pune config's mix, this one is shaped to the sanctioned-works profile of this actual constituency - 230 of 288 works are roads - on the reasoning that what an MP funds is a weak proxy for what constituents ask for. It is a PROXY, not a measurement: no published grievance distribution for Nalgonda was found. Do not claim the corpus is \"grounded in published grievance statistics\". Rural weighting (roads and water above drainage) reflects the constituency profile, not a source.",
+  "stubbed_stages": [],
+  "delivery_verified": true,
+  "delivery_assessed": 4,
+  "delivery_flagged": 1,
+  "works_total": 283,
+  "imagery_provider": "Google Earth Pro (Airbus / Maxar / CNES imagery)",
+  "vision_model": "gemini-3.7-flash",
+  "label_review": "Independent review of the 4 image pairs labelled 0 built, 0 not built, 4 unclear.",
+  "label_provenance": "Labels were set by Ranvir Makkee (a person) on 2026-08-23 after looking at both images of every pair, and independently by Claude (an AI model) earlier the same day from 2x crops around the pin. Both reviews returned 'unclear' on all four: at sub-metre resolution neither could distinguish a newly laid 3.5 m village lane from a dry-season dirt lane across two different sensors, and the pin is a village centroid (the register names the village, not the road), so even a visible new lane could not be attributed to this sanction. This is desk review of screenshots, NOT a site visit. vision_accuracy therefore remains NOT MEASURED. A visit, a site photo, or someone who knows the village is what would change that.",
+  "notes": [
+   "intake[real S3]: 5000 SAMPLE submissions across 11 wards | languages te:3613, en:905, hi:482 | 2128 voice notes | distribution source: ASSUMPTION, PARTLY ANCHORED. Unlike the Pune config's mix, t",
+   "extract[real S4]: 5000 records from 5000 submissions via gemini-3.7-flash | 40 unique texts + 515 unique locations deduplicated to 0 live calls (15 cached) | 5000 placed to a ward, 0 unresolved",
+   "cluster[real S6]: 66 clusters from 5000 records | single-link 1200m, ward-bounded, semantic off | unplaced dropped: none | below min demand 3: 0 clusters / 0 records",
+   "cluster[real S6]: NO SUB-WARD GEOMETRY in every ward-category groups - S4 assigns every record its ward centroid, so the spatial pass had nothing to separate and these clusters are ward x category groupings. ARI is measured on scripts/eval_clustering.py, never on this corpus.",
+   "works[real S2]: 283 works from nalgonda_works.csv (288 rows, 5 other districts) | 252 visually verifiable, 31 not - no verdict may be claimed for those",
+   "works_geo[real S5]: 90/283 works placed to a SITE from 81 distinct villages via gemini-3.7-flash + Nominatim (0 live lookups, 81 cached) | 119 name only a mandal - ward known, site unknown, no coordinate invented | 74 village names unresolved | 193 total EXCLUDED from S9 | top reasons: no OpenStreetMap match x37; implausible: resolved outside Telangana x1",
+   "fuse[real S7]: DuckDB join, 66 rows out for 66 clusters in (1:1 asserted, no row explosion) | 53 cluster-to-work links from 53 sanctioned works (230 unsanctioned proposals excluded) | 66 clusters got ward demographics | population is WARD population as catchment, from COORDINATES ARE REAL, POPULATIONS ARE NO...",
+   "verify[real S9]: 4/283 works actually assessed against imagery (Google Earth Pro (Airbus / Maxar / CNES imagery), 0.7 m/px) | 1 FUNDED BUT UNDELIVERED | 279 refused a verdict rather than guessing | reasons: never sanctioned x230; no imagery pair available x48; class not visually verifiable x1",
+   "rank[real S8]: 66 recommendations, 1 flagged FUNDED BUT UNDELIVERED | spec section 4 formula unchanged | 10 justifications written by gemini-3.7-flash (0 rejected as unsupported by the evidence, 56 deterministic)"
+  ]
+ },
+ "recommendations": [
+  {
+   "recommendation_id": "rec-nalgonda-mattampally-road-00",
+   "rank": 1,
+   "project_title": "Road resurfacing and widening - Mattampally",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mattampally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 31000,
+   "delivery_status": "not_visible_persists",
+   "delivery_label": "FUNDED BUT UNDELIVERED",
+   "score": 1277.396608864148,
+   "justification": "Citizens in Mattampally submitted 163 reports regarding a road problem over a period of 18 months. Records show there have been 7 prior sanctions for this problem totaling 2,800,000 rupees. Imagery analysis indicates that this previous funding was funded but undelivered.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "6 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 31000,
+     "deprivation_index": 0.61,
+     "mean_severity": 3.5828220858895707,
+     "distinct_months_with_demand": 18,
+     "demand_count": 163
+    },
+    "past_sanctions": [
+     {
+      "work_id": "WS/MP771/2023-2024/57056",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 200000.0,
+      "sanction_date": "2023-12-06",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/57055",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 200000.0,
+      "sanction_date": "2023-12-06",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56589",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/35746",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-10-11",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/35740",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-10-11",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/35682",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-10-11",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/35738",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-10-11",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "not_visible_persists",
+      "assessment_withheld": false,
+      "answers_this_demand": true
+     }
+    ],
+    "score_breakdown": {
+     "need": 5.181559620969344,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "not_visible_persists",
+     "delivery_multiplier": 2.5,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 1277.396608864148
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "6 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.782700000000037,
+    79.8562999999999
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-huzurnagar-drainage-00",
+   "rank": 2,
+   "project_title": "Storm water drainage works - Huzurnagar",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Huzurnagar"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 38000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 583.3600519165684,
+   "justification": "Citizens in Huzurnagar submitted 89 reports regarding a drainage problem over a period of 17 months. Records show there have been 0 prior sanctions for this problem, with 0 rupees previously sanctioned.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-04"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 38000,
+     "deprivation_index": 0.55,
+     "mean_severity": 4.224719101123595,
+     "distinct_months_with_demand": 17,
+     "demand_count": 89
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.9979877319697374,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 583.3600519165684
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.900399999999994,
+    79.87460000000009
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-huzurnagar-health-00",
+   "rank": 3,
+   "project_title": "Primary health facility upgrade - Huzurnagar",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Huzurnagar"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 38000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 573.2140801412279,
+   "justification": "Citizens in Huzurnagar submitted 53 reports regarding a health problem over a period of 18 months. Records show there have been 0 prior sanctions for this problem, with 0 rupees previously sanctioned.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "अस्पताल बहुत दूर है, एम्बुलेंस नहीं आती",
+      "excerpt_en": "The hospital is very far, the ambulance does not come.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "the primary health centre has no staff after 2pm",
+      "excerpt_en": "the primary health centre has no staff after 2pm",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "the primary health centre has no staff after 2pm",
+      "excerpt_en": "the primary health centre has no staff after 2pm",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 38000,
+     "deprivation_index": 0.55,
+     "mean_severity": 4.09433962264151,
+     "distinct_months_with_demand": 18,
+     "demand_count": 53
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.812883233015434,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 573.2140801412279
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.900399999999994,
+    79.87460000000007
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mellacheruvu-drainage-00",
+   "rank": 4,
+   "project_title": "Storm water drainage works - Mellacheruvu",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mellacheruvu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 26000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 570.730382438959,
+   "justification": "Citizens in Mellacheruvu submitted 63 reports regarding a drainage problem over a period of 15 months. Records show there have been 0 prior sanctions for this problem, with 0 rupees previously sanctioned.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "बारिश में पूरा मोहल्ला डूब जाता है, नाली बनवाइए",
+      "excerpt_en": "The whole neighborhood gets submerged in the rain, please build a drain.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "बारिश में पूरा मोहल्ला डूब जाता है, नाली बनवाइए",
+      "excerpt_en": "The whole neighborhood gets submerged in the rain, please build a drain.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "there is no drainage on our street and it floods every monsoon",
+      "excerpt_en": "there is no drainage on our street and it floods every monsoon",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 26000,
+     "deprivation_index": 0.57,
+     "mean_severity": 4.365079365079365,
+     "distinct_months_with_demand": 15,
+     "demand_count": 63
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 6.051339538544951,
+     "persistence": 3.772588722239781,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 570.730382438959
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.919599999999974,
+    79.81930000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-kodad-drainage-00",
+   "rank": 5,
+   "project_title": "Storm water drainage works - Kodad",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Kodad"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 45000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 568.1180816939027,
+   "justification": "Citizens in Kodad submitted 110 reports regarding a drainage problem over a period of 16 months. Records show there have been 0 prior sanctions for this problem, with 0 rupees previously sanctioned.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "हर साल बरसात में यही हाल होता है, कोई सुनता नहीं",
+      "excerpt_en": "Every year during the rainy season it is the same situation, no one listens.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "there is no drainage on our street and it floods every monsoon",
+      "excerpt_en": "there is no drainage on our street and it floods every monsoon",
+      "language": "en",
+      "channel": "ivr",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 45000,
+     "deprivation_index": 0.52,
+     "mean_severity": 4.1909090909090905,
+     "distinct_months_with_demand": 16,
+     "demand_count": 110
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.928374245851221,
+     "persistence": 3.833213344056216,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 568.1180816939027
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.994799999999987,
+    79.97500000000016
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-kodad-health-00",
+   "rank": 6,
+   "project_title": "Primary health facility upgrade - Kodad",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Kodad"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 45000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 566.9286327205562,
+   "justification": "Citizens in Kodad reported health issues 58 times over 17 months. There have been no prior sanctions or spending for this problem.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "the primary health centre has no staff after 2pm",
+      "excerpt_en": "the primary health centre has no staff after 2pm",
+      "language": "en",
+      "channel": "web",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "अस्पताल बहुत दूर है, एम्बुलेंस नहीं आती",
+      "excerpt_en": "The hospital is very far, the ambulance does not come.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "the primary health centre has no staff after 2pm",
+      "excerpt_en": "the primary health centre has no staff after 2pm",
+      "language": "en",
+      "channel": "web",
+      "month": "2026-01"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 45000,
+     "deprivation_index": 0.52,
+     "mean_severity": 4.120689655172414,
+     "distinct_months_with_demand": 17,
+     "demand_count": 58
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.829043268884307,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 566.9286327205562
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.994800000000026,
+    79.975
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-huzurnagar-water_supply-00",
+   "rank": 7,
+   "project_title": "Water supply augmentation - Huzurnagar",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Huzurnagar"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 38000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 563.5064223323844,
+   "justification": "Citizens in Huzurnagar reported water supply issues 160 times over 18 months. There have been no prior sanctions or spending for this problem.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-11"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 38000,
+     "deprivation_index": 0.55,
+     "mean_severity": 4.025,
+     "distinct_months_with_demand": 18,
+     "demand_count": 160
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.714439242778882,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 563.5064223323844
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.900399999999994,
+    79.87459999999976
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mattampally-health-00",
+   "rank": 8,
+   "project_title": "Primary health facility upgrade - Mattampally",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mattampally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 31000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 559.2404602878624,
+   "justification": "Citizens in Mattampally reported health issues 40 times over 15 months. There have been no prior sanctions or spending for this problem.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "अस्पताल बहुत दूर है, एम्बुलेंस नहीं आती",
+      "excerpt_en": "The hospital is very far, the ambulance does not come.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 31000,
+     "deprivation_index": 0.61,
+     "mean_severity": 4.1,
+     "distinct_months_with_demand": 15,
+     "demand_count": 40
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.929514203242829,
+     "persistence": 3.772588722239781,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 559.2404602878624
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.782699999999988,
+    79.85629999999995
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mothey-drainage-00",
+   "rank": 9,
+   "project_title": "Storm water drainage works - Mothey",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mothey"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 24000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 554.1897357723905,
+   "justification": "Citizens in Mothey reported drainage issues 57 times over 15 months. There have been no prior sanctions or spending for this problem.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "there is no drainage on our street and it floods every monsoon",
+      "excerpt_en": "there is no drainage on our street and it floods every monsoon",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "the storm drain has been blocked for months, sewage is on the road",
+      "excerpt_en": "the storm drain has been blocked for months, sewage is on the road",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "the storm drain has been blocked for months, sewage is on the road",
+      "excerpt_en": "the storm drain has been blocked for months, sewage is on the road",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 24000,
+     "deprivation_index": 0.62,
+     "mean_severity": 4.140350877192983,
+     "distinct_months_with_demand": 15,
+     "demand_count": 57
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.8759623863093,
+     "persistence": 3.772588722239781,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 554.1897357723905
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.168900000000004,
+    79.80310000000006
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mattampally-water_supply-00",
+   "rank": 10,
+   "project_title": "Water supply augmentation - Mattampally",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mattampally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 31000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 546.871035641683,
+   "justification": "Citizens in Mattampally reported water supply issues 116 times over 17 months. There have been no prior sanctions or spending for this problem.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-08"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 31000,
+     "deprivation_index": 0.61,
+     "mean_severity": 3.8879310344827585,
+     "distinct_months_with_demand": 17,
+     "demand_count": 116
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.622815192730269,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 546.871035641683
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.78269999999998,
+    79.85630000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-garidepally-drainage-00",
+   "rank": 11,
+   "project_title": "Storm water drainage works - Garidepally",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Garidepally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 18000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 545.8630410960413,
+   "justification": "37 citizen reports about drainage in Garidepally, across 14 separate months, at a mean severity of 4.3 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "बारिश में पूरा मोहल्ला डूब जाता है, नाली बनवाइए",
+      "excerpt_en": "The whole neighborhood gets submerged in the rain, please build a drain.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "बारिश में पूरा मोहल्ला डूब जाता है, नाली बनवाइए",
+      "excerpt_en": "The whole neighborhood gets submerged in the rain, please build a drain.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "हर साल बरसात में यही हाल होता है, कोई सुनता नहीं",
+      "excerpt_en": "Every year during the rainy season it is the same situation, no one listens.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 18000,
+     "deprivation_index": 0.6,
+     "mean_severity": 4.324324324324325,
+     "distinct_months_with_demand": 14,
+     "demand_count": 37
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.888410474418979,
+     "persistence": 3.70805020110221,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 545.8630410960413
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.8954,
+    79.74200000000005
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nereducherla-water_supply-00",
+   "rank": 12,
+   "project_title": "Water supply augmentation - Nereducherla",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nereducherla"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 29000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 544.448145330692,
+   "justification": "130 citizen reports about water supply in Nereducherla, across 18 separate months, at a mean severity of 3.9 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "web",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 29000,
+     "deprivation_index": 0.58,
+     "mean_severity": 3.9153846153846152,
+     "distinct_months_with_demand": 18,
+     "demand_count": 130
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.5211719406114135,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 544.448145330692
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.88709999999996,
+    79.6934000000001
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nadigudem-water_supply-00",
+   "rank": 13,
+   "project_title": "Water supply augmentation - Nadigudem",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nadigudem"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 20000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 543.2501001801091,
+   "justification": "61 citizen reports about water supply in Nadigudem, across 17 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "पानी हफ्ते में सिर्फ दो बार आता है",
+      "excerpt_en": "Water comes only twice a week.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 20000,
+     "deprivation_index": 0.63,
+     "mean_severity": 3.9836065573770494,
+     "distinct_months_with_demand": 17,
+     "demand_count": 61
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.585585481156052,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 543.2501001801091
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.089100000000006,
+    79.86769999999987
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nereducherla-health-00",
+   "rank": 14,
+   "project_title": "Primary health facility upgrade - Nereducherla",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nereducherla"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 29000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 540.0415454582184,
+   "justification": "33 citizen reports about health in Nereducherla, across 15 separate months, at a mean severity of 4.1 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 29000,
+     "deprivation_index": 0.58,
+     "mean_severity": 4.0606060606060606,
+     "distinct_months_with_demand": 15,
+     "demand_count": 33
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.725951967937776,
+     "persistence": 3.772588722239781,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 540.0415454582184
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.88709999999999,
+    79.69340000000007
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mattampally-sanitation-00",
+   "rank": 15,
+   "project_title": "Sanitation and waste collection - Mattampally",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mattampally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 31000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 538.9677401552492,
+   "justification": "77 citizen reports about sanitation in Mattampally, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "ivr",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-03"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 31000,
+     "deprivation_index": 0.61,
+     "mean_severity": 3.779220779220779,
+     "distinct_months_with_demand": 18,
+     "demand_count": 77
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.46559592380001,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 538.9677401552492
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.782699999999984,
+    79.85630000000009
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-palakeedu-water_supply-00",
+   "rank": 16,
+   "project_title": "Water supply augmentation - Palakeedu",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Palakeedu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 22000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 537.7830800271419,
+   "justification": "100 citizen reports about water supply in Palakeedu, across 16 separate months, at a mean severity of 3.9 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 22000,
+     "deprivation_index": 0.64,
+     "mean_severity": 3.94,
+     "distinct_months_with_demand": 16,
+     "demand_count": 100
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.611825189547863,
+     "persistence": 3.833213344056216,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 537.7830800271419
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.800199999999972,
+    79.70560000000017
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-kodad-sanitation-00",
+   "rank": 17,
+   "project_title": "Sanitation and waste collection - Kodad",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Kodad"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 45000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 537.1967037743829,
+   "justification": "94 citizen reports about sanitation in Kodad, across 18 separate months, at a mean severity of 3.9 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 45000,
+     "deprivation_index": 0.52,
+     "mean_severity": 3.851063829787234,
+     "distinct_months_with_demand": 18,
+     "demand_count": 94
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.447636093363077,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 537.1967037743829
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.994799999999998,
+    79.97500000000014
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mattampally-drainage-00",
+   "rank": 18,
+   "project_title": "Storm water drainage works - Mattampally",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mattampally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 31000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 536.2667398481216,
+   "justification": "74 citizen reports about drainage in Mattampally, across 14 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 31000,
+     "deprivation_index": 0.61,
+     "mean_severity": 4.0,
+     "distinct_months_with_demand": 14,
+     "demand_count": 74
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.784891905602761,
+     "persistence": 3.70805020110221,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 536.2667398481216
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.782699999999984,
+    79.85630000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-kodad-water_supply-00",
+   "rank": 19,
+   "project_title": "Water supply augmentation - Kodad",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Kodad"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 45000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 536.2233478981208,
+   "justification": "186 citizen reports about water supply in Kodad, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 45000,
+     "deprivation_index": 0.52,
+     "mean_severity": 3.8440860215053765,
+     "distinct_months_with_demand": 18,
+     "demand_count": 186
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.437765428547087,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 536.2233478981208
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.99479999999997,
+    79.97500000000025
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-huzurnagar-sanitation-00",
+   "rank": 20,
+   "project_title": "Sanitation and waste collection - Huzurnagar",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Huzurnagar"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 38000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 535.7203913668251,
+   "justification": "98 citizen reports about sanitation in Huzurnagar, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "कूड़ा हफ्तों से नहीं उठाया गया",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "कूड़ा हफ्तों से नहीं उठाया गया",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "hi",
+      "channel": "web",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-09"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 38000,
+     "deprivation_index": 0.55,
+     "mean_severity": 3.826530612244898,
+     "distinct_months_with_demand": 18,
+     "demand_count": 98
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.432665017219117,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 535.7203913668251
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.900399999999994,
+    79.87460000000009
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-ananthagiri-health-00",
+   "rank": 21,
+   "project_title": "Primary health facility upgrade - Ananthagiri",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Ananthagiri"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 19000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 534.9400244849635,
+   "justification": "26 citizen reports about health in Ananthagiri, across 16 separate months, at a mean severity of 4.1 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 19000,
+     "deprivation_index": 0.6,
+     "mean_severity": 4.076923076923077,
+     "distinct_months_with_demand": 16,
+     "demand_count": 26
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.582157594379055,
+     "persistence": 3.833213344056216,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 534.9400244849635
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.99900000000001,
+    79.95180000000003
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-palakeedu-sanitation-00",
+   "rank": 22,
+   "project_title": "Sanitation and waste collection - Palakeedu",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Palakeedu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 22000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 534.9193841024684,
+   "justification": "47 citizen reports about sanitation in Palakeedu, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 22000,
+     "deprivation_index": 0.64,
+     "mean_severity": 3.8085106382978724,
+     "distinct_months_with_demand": 18,
+     "demand_count": 47
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.4245421153961955,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 534.9193841024684
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.80020000000001,
+    79.70560000000009
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mellacheruvu-health-00",
+   "rank": 23,
+   "project_title": "Primary health facility upgrade - Mellacheruvu",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mellacheruvu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 26000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 534.7773534703974,
+   "justification": "31 citizen reports about health in Mellacheruvu, across 14 separate months, at a mean severity of 4.2 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "अस्पताल बहुत दूर है, एम्बुलेंस नहीं आती",
+      "excerpt_en": "The hospital is very far, the ambulance does not come.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 26000,
+     "deprivation_index": 0.57,
+     "mean_severity": 4.161290322580645,
+     "distinct_months_with_demand": 14,
+     "demand_count": 31
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.768825387654525,
+     "persistence": 3.70805020110221,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 534.7773534703974
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.9196,
+    79.81930000000007
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nereducherla-drainage-00",
+   "rank": 24,
+   "project_title": "Storm water drainage works - Nereducherla",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nereducherla"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 29000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 533.7784577486888,
+   "justification": "74 citizen reports about drainage in Nereducherla, across 15 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "नाली जाम है, गंदा पानी सड़क पर बहता है",
+      "excerpt_en": "The drain is clogged, dirty water flows onto the road.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-10"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 29000,
+     "deprivation_index": 0.58,
+     "mean_severity": 4.013513513513513,
+     "distinct_months_with_demand": 15,
+     "demand_count": 74
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.6595457077206675,
+     "persistence": 3.772588722239781,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 533.7784577486888
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.887099999999993,
+    79.69340000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mothey-water_supply-00",
+   "rank": 25,
+   "project_title": "Water supply augmentation - Mothey",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mothey"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 24000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 533.5085799619586,
+   "justification": "89 citizen reports about water supply in Mothey, across 17 separate months, at a mean severity of 3.9 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "नल में पानी नहीं आ रहा, टैंकर भी नहीं आता",
+      "excerpt_en": "Water is not coming in the tap, and tankers do not come either.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 24000,
+     "deprivation_index": 0.62,
+     "mean_severity": 3.865168539325843,
+     "distinct_months_with_demand": 17,
+     "demand_count": 89
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.48542517952546,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 533.5085799619586
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.16889999999997,
+    79.80310000000007
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nereducherla-sanitation-00",
+   "rank": 26,
+   "project_title": "Sanitation and waste collection - Nereducherla",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nereducherla"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 29000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 528.0276840899002,
+   "justification": "74 citizen reports about sanitation in Nereducherla, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "web",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 29000,
+     "deprivation_index": 0.58,
+     "mean_severity": 3.7972972972972974,
+     "distinct_months_with_demand": 18,
+     "demand_count": 74
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.35465435646299,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 528.0276840899002
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.887099999999993,
+    79.69340000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-palakeedu-health-00",
+   "rank": 27,
+   "project_title": "Primary health facility upgrade - Palakeedu",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Palakeedu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 22000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 527.2551469123391,
+   "justification": "29 citizen reports about health in Palakeedu, across 13 separate months, at a mean severity of 4.1 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "the primary health centre has no staff after 2pm",
+      "excerpt_en": "the primary health centre has no staff after 2pm",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-03"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 22000,
+     "deprivation_index": 0.64,
+     "mean_severity": 4.068965517241379,
+     "distinct_months_with_demand": 13,
+     "demand_count": 29
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.795513498745386,
+     "persistence": 3.6390573296152584,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 527.2551469123391
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.800200000000007,
+    79.70560000000002
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nadigudem-drainage-00",
+   "rank": 28,
+   "project_title": "Storm water drainage works - Nadigudem",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nadigudem"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 20000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 527.02295980801,
+   "justification": "46 citizen reports about drainage in Nadigudem, across 12 separate months, at a mean severity of 4.2 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "हर साल बरसात में यही हाल होता है, कोई सुनता नहीं",
+      "excerpt_en": "Every year during the rainy season it is the same situation, no one listens.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "नाली जाम है, गंदा पानी सड़क पर बहता है",
+      "excerpt_en": "The drain is clogged, dirty water flows onto the road.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-03"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 20000,
+     "deprivation_index": 0.63,
+     "mean_severity": 4.217391304347826,
+     "distinct_months_with_demand": 12,
+     "demand_count": 46
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.9133850942924235,
+     "persistence": 3.5649493574615367,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 527.02295980801
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.089100000000002,
+    79.8676999999999
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mothey-sanitation-00",
+   "rank": 29,
+   "project_title": "Sanitation and waste collection - Mothey",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mothey"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 24000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 526.2387501114595,
+   "justification": "48 citizen reports about sanitation in Mothey, across 17 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "web",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 24000,
+     "deprivation_index": 0.62,
+     "mean_severity": 3.8125,
+     "distinct_months_with_demand": 17,
+     "demand_count": 48
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.41067828845271,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 526.2387501114595
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.168900000000004,
+    79.80310000000006
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nadigudem-health-00",
+   "rank": 30,
+   "project_title": "Primary health facility upgrade - Nadigudem",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nadigudem"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 20000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 519.9216104391486,
+   "justification": "31 citizen reports about health in Nadigudem, across 14 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో వైద్యుడు ఉండటం లేదు",
+      "excerpt_en": "There is no doctor present at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-03"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 20000,
+     "deprivation_index": 0.63,
+     "mean_severity": 4.0,
+     "distinct_months_with_demand": 14,
+     "demand_count": 31
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.608571429638175,
+     "persistence": 3.70805020110221,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 519.9216104391486
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.08909999999999,
+    79.86769999999996
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-munagala-water_supply-00",
+   "rank": 31,
+   "project_title": "Water supply augmentation - Munagala",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Munagala"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 21000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 517.0525766897351,
+   "justification": "108 citizen reports about water supply in Munagala, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "पानी में बदबू आती है",
+      "excerpt_en": "The water has a foul smell.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "ivr",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 21000,
+     "deprivation_index": 0.59,
+     "mean_severity": 3.814814814814815,
+     "distinct_months_with_demand": 18,
+     "demand_count": 108
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.24335733847759,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 517.0525766897351
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.05140000000004,
+    79.83569999999983
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mellacheruvu-sanitation-00",
+   "rank": 32,
+   "project_title": "Sanitation and waste collection - Mellacheruvu",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mellacheruvu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 26000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 516.1794959232778,
+   "justification": "58 citizen reports about sanitation in Mellacheruvu, across 18 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "कूड़ा हफ्तों से नहीं उठाया गया",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "hi",
+      "channel": "web",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "web",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 26000,
+     "deprivation_index": 0.57,
+     "mean_severity": 3.7758620689655173,
+     "distinct_months_with_demand": 18,
+     "demand_count": 58
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.2345035494234935,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 516.1794959232778
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.919599999999974,
+    79.81930000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-garidepally-water_supply-00",
+   "rank": 33,
+   "project_title": "Water supply augmentation - Garidepally",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Garidepally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 18000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 515.8259297566074,
+   "justification": "85 citizen reports about water supply in Garidepally, across 16 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "no piped water for four days now",
+      "excerpt_en": "no piped water for four days now",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 18000,
+     "deprivation_index": 0.6,
+     "mean_severity": 3.9529411764705884,
+     "distinct_months_with_demand": 16,
+     "demand_count": 85
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.382699927792409,
+     "persistence": 3.833213344056216,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 515.8259297566074
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.895400000000027,
+    79.74200000000012
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mothey-health-00",
+   "rank": 34,
+   "project_title": "Primary health facility upgrade - Mothey",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mothey"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 24000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 514.0958339649227,
+   "justification": "31 citizen reports about health in Mothey, across 12 separate months, at a mean severity of 4.1 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "अस्पताल बहुत दूर है, एम्बुलेंस नहीं आती",
+      "excerpt_en": "The hospital is very far, the ambulance does not come.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "దగ్గరలో ఆసుపత్రి లేదు, చాలా దూరం వెళ్లాలి",
+      "excerpt_en": "There is no hospital nearby, we have to travel a very long distance.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 24000,
+     "deprivation_index": 0.62,
+     "mean_severity": 4.064516129032258,
+     "distinct_months_with_demand": 12,
+     "demand_count": 31
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.768338143585755,
+     "persistence": 3.5649493574615367,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 514.0958339649227
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.168900000000004,
+    79.80310000000004
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nadigudem-sanitation-00",
+   "rank": 35,
+   "project_title": "Sanitation and waste collection - Nadigudem",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nadigudem"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 20000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 513.5689809687975,
+   "justification": "47 citizen reports about sanitation in Nadigudem, across 17 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-06"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 20000,
+     "deprivation_index": 0.63,
+     "mean_severity": 3.765957446808511,
+     "distinct_months_with_demand": 17,
+     "demand_count": 47
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.280410335350835,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 513.5689809687975
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.089100000000006,
+    79.8676999999999
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-nadigudem-road-00",
+   "rank": 36,
+   "project_title": "Road resurfacing and widening - Nadigudem",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Nadigudem"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 20000,
+   "delivery_status": "unknown",
+   "delivery_label": "Not assessed",
+   "score": 509.4035340510803,
+   "justification": "133 citizen reports about road in Nadigudem, across 18 separate months, at a mean severity of 3.7 out of 5. The government record shows 2 prior sanction(s) for this problem in this ward, totalling Rs 800,000.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "2 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "this stretch was dug up months ago and never resurfaced",
+      "excerpt_en": "this stretch was dug up months ago and never resurfaced",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 20000,
+     "deprivation_index": 0.63,
+     "mean_severity": 3.6842105263157894,
+     "distinct_months_with_demand": 18,
+     "demand_count": 133
+    },
+    "past_sanctions": [
+     {
+      "work_id": "WS/MP771/2023-2024/56917",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56916",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     }
+    ],
+    "score_breakdown": {
+     "need": 5.165789474666739,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "unknown",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 509.4035340510803
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "2 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.08909999999998,
+    79.86770000000004
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-munagala-sanitation-00",
+   "rank": 37,
+   "project_title": "Sanitation and waste collection - Munagala",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Munagala"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 21000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 508.46221445816724,
+   "justification": "56 citizen reports about sanitation in Munagala, across 17 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 21000,
+     "deprivation_index": 0.59,
+     "mean_severity": 3.8035714285714284,
+     "distinct_months_with_demand": 17,
+     "demand_count": 56
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.227903615392617,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 508.46221445816724
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.051400000000026,
+    79.83570000000002
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-ananthagiri-drainage-00",
+   "rank": 38,
+   "project_title": "Storm water drainage works - Ananthagiri",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Ananthagiri"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 19000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 507.1603607846833,
+   "justification": "42 citizen reports about drainage in Ananthagiri, across 13 separate months, at a mean severity of 4.1 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "the storm drain has been blocked for months, sewage is on the road",
+      "excerpt_en": "the storm drain has been blocked for months, sewage is on the road",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "there is no drainage on our street and it floods every monsoon",
+      "excerpt_en": "there is no drainage on our street and it floods every monsoon",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 19000,
+     "deprivation_index": 0.6,
+     "mean_severity": 4.071428571428571,
+     "distinct_months_with_demand": 13,
+     "demand_count": 42
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.574634470936496,
+     "persistence": 3.6390573296152584,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 507.1603607846833
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.999000000000013,
+    79.95179999999995
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-huzurnagar-road-00",
+   "rank": 39,
+   "project_title": "Road resurfacing and widening - Huzurnagar",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Huzurnagar"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 38000,
+   "delivery_status": "unknown",
+   "delivery_label": "Not assessed",
+   "score": 505.5230028695503,
+   "justification": "203 citizen reports about road in Huzurnagar, across 18 separate months, at a mean severity of 3.6 out of 5. The government record shows 5 prior sanction(s) for this problem in this ward, totalling Rs 2,400,000.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "5 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "this stretch was dug up months ago and never resurfaced",
+      "excerpt_en": "this stretch was dug up months ago and never resurfaced",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 38000,
+     "deprivation_index": 0.55,
+     "mean_severity": 3.6108374384236455,
+     "distinct_months_with_demand": 18,
+     "demand_count": 203
+    },
+    "past_sanctions": [
+     {
+      "work_id": "WS/MP771/2023-2024/56603",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56602",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56593",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56429",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56430",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     }
+    ],
+    "score_breakdown": {
+     "need": 5.126437554639318,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "unknown",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 505.5230028695503
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "5 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.900399999999994,
+    79.87459999999965
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-palakeedu-drainage-00",
+   "rank": 40,
+   "project_title": "Storm water drainage works - Palakeedu",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Palakeedu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 22000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 504.74086367114984,
+   "justification": "42 citizen reports about drainage in Palakeedu, across 12 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 22000,
+     "deprivation_index": 0.64,
+     "mean_severity": 3.9761904761904763,
+     "distinct_months_with_demand": 12,
+     "demand_count": 42
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.663372048915235,
+     "persistence": 3.5649493574615367,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 504.74086367114984
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.80020000000001,
+    79.70560000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-ananthagiri-water_supply-00",
+   "rank": 41,
+   "project_title": "Water supply augmentation - Ananthagiri",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Ananthagiri"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 19000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 504.2877609261674,
+   "justification": "83 citizen reports about water supply in Ananthagiri, across 18 separate months, at a mean severity of 3.7 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "water pressure is so low the tap barely runs",
+      "excerpt_en": "water pressure is so low the tap barely runs",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-04"
+     },
+     {
+      "excerpt": "पानी में बदबू आती है",
+      "excerpt_en": "The water has a foul smell.",
+      "language": "hi",
+      "channel": "ivr",
+      "month": "2026-05"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "వారానికి రెండుసార్లు మాత్రమే నీరు వస్తుంది",
+      "excerpt_en": "Water is supplied only twice a week.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-05"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 19000,
+     "deprivation_index": 0.6,
+     "mean_severity": 3.7349397590361444,
+     "distinct_months_with_demand": 18,
+     "demand_count": 83
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.113911140110842,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 504.2877609261674
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.999000000000017,
+    79.95179999999989
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-ananthagiri-sanitation-00",
+   "rank": 42,
+   "project_title": "Sanitation and waste collection - Ananthagiri",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Ananthagiri"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 19000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 503.4867716192395,
+   "justification": "43 citizen reports about sanitation in Ananthagiri, across 16 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "మా వీధిలో చెత్త కుప్పలు పేరుకుపోయాయి",
+      "excerpt_en": "Garbage piles have accumulated in our street.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "garbage has been piling up at the corner for two weeks",
+      "excerpt_en": "garbage has been piling up at the corner for two weeks",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-12"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 19000,
+     "deprivation_index": 0.6,
+     "mean_severity": 3.8372093023255816,
+     "distinct_months_with_demand": 16,
+     "demand_count": 43
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.253939464652512,
+     "persistence": 3.833213344056216,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 503.4867716192395
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.999000000000013,
+    79.95179999999995
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mellacheruvu-water_supply-00",
+   "rank": 43,
+   "project_title": "Water supply augmentation - Mellacheruvu",
+   "category": "water_supply",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mellacheruvu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 26000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 501.60125446354283,
+   "justification": "110 citizen reports about water supply in Mellacheruvu, across 15 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-03"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "నల్లా నీరు మురికిగా ఉంది, తాగడానికి పనికిరాదు",
+      "excerpt_en": "Tap water is dirty and unfit for drinking.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "మూడు రోజులుగా నల్లా నీరు రావడం లేదు",
+      "excerpt_en": "Tap water has not been supplied for three days.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "नल में पानी नहीं आ रहा, टैंकर भी नहीं आता",
+      "excerpt_en": "Water is not coming in the tap, and tankers do not come either.",
+      "language": "hi",
+      "channel": "ivr",
+      "month": "2025-09"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 26000,
+     "deprivation_index": 0.57,
+     "mean_severity": 3.8363636363636364,
+     "distinct_months_with_demand": 15,
+     "demand_count": 110
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.318377288322516,
+     "persistence": 3.772588722239781,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 501.60125446354283
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.919599999999964,
+    79.81930000000003
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-kodad-road-00",
+   "rank": 44,
+   "project_title": "Road resurfacing and widening - Kodad",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Kodad"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 45000,
+   "delivery_status": "unknown",
+   "delivery_label": "Not assessed",
+   "score": 500.8231250292729,
+   "justification": "227 citizen reports about road in Kodad, across 18 separate months, at a mean severity of 3.6 out of 5. The government record shows 22 prior sanction(s) for this problem in this ward, totalling Rs 8,750,000.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "21 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "the road near the school has huge potholes, unsafe for children",
+      "excerpt_en": "the road near the school has huge potholes, unsafe for children",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "ivr",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-01"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 45000,
+     "deprivation_index": 0.52,
+     "mean_severity": 3.590308370044053,
+     "distinct_months_with_demand": 18,
+     "demand_count": 227
+    },
+    "past_sanctions": [
+     {
+      "work_id": "WS/MP771/2023-2024/60979",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-12",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/60980",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-12",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/60982",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-12",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/60984",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-12",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56909",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56929",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56924",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56822",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56933",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56498",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56486",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Sanctioned",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56495",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56575",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56504",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56499",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Sanctioned",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": false,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56576",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56578",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56579",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56580",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56393",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 500000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56428",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 250000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56496",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     }
+    ],
+    "score_breakdown": {
+     "need": 5.078776755574092,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "unknown",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 500.8231250292729
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "21 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.994799999999966,
+    79.97500000000008
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-garidepally-health-00",
+   "rank": 45,
+   "project_title": "Primary health facility upgrade - Garidepally",
+   "category": "health",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Garidepally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 18000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 500.69034486926853,
+   "justification": "24 citizen reports about health in Garidepally, across 13 separate months, at a mean severity of 4.0 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-02"
+     },
+     {
+      "excerpt": "the primary health centre has no staff after 2pm",
+      "excerpt_en": "the primary health centre has no staff after 2pm",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-03"
+     },
+     {
+      "excerpt": "ఆరోగ్య కేంద్రంలో మందులు దొరకడం లేదు",
+      "excerpt_en": "Medicines are not available at the health centre.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-03"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 18000,
+     "deprivation_index": 0.6,
+     "mean_severity": 4.041666666666667,
+     "distinct_months_with_demand": 13,
+     "demand_count": 24
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.503516977262947,
+     "persistence": 3.6390573296152584,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 500.69034486926853
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.8954,
+    79.74199999999998
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-palakeedu-road-00",
+   "rank": 46,
+   "project_title": "Road resurfacing and widening - Palakeedu",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Palakeedu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 22000,
+   "delivery_status": "unknown",
+   "delivery_label": "Not assessed",
+   "score": 499.5517948062847,
+   "justification": "97 citizen reports about road in Palakeedu, across 18 separate months, at a mean severity of 3.6 out of 5. The government record shows 2 prior sanction(s) for this problem in this ward, totalling Rs 800,000.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "2 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-08"
+     },
+     {
+      "excerpt": "this stretch was dug up months ago and never resurfaced",
+      "excerpt_en": "this stretch was dug up months ago and never resurfaced",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "మా గ్రామానికి సరైన రోడ్డు లేదు, మట్టి దారి మాత్రమే ఉంది",
+      "excerpt_en": "There is no proper road to our village, there is only a mud path.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-06"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 22000,
+     "deprivation_index": 0.64,
+     "mean_severity": 3.556701030927835,
+     "distinct_months_with_demand": 18,
+     "demand_count": 97
+    },
+    "past_sanctions": [
+     {
+      "work_id": "WS/MP771/2023-2024/56515",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56513",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     }
+    ],
+    "score_breakdown": {
+     "need": 5.0658843748862115,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "unknown",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 499.5517948062847
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "2 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.800199999999972,
+    79.70560000000016
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-garidepally-sanitation-00",
+   "rank": 47,
+   "project_title": "Sanitation and waste collection - Garidepally",
+   "category": "sanitation",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Garidepally"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 18000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 499.13067086939554,
+   "justification": "40 citizen reports about sanitation in Garidepally, across 16 separate months, at a mean severity of 3.8 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "कूड़ा हफ्तों से नहीं उठाया गया",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2025-11"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-03"
+     },
+     {
+      "excerpt": "మరుగుదొడ్లు లేవు, బహిరంగ మలవిసర్జన సమస్యగా ఉంది",
+      "excerpt_en": "There are no toilets, and open defecation is a major problem.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-03"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "చెత్తను వారాలుగా తీయడం లేదు",
+      "excerpt_en": "Garbage has not been collected for weeks.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-05"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 18000,
+     "deprivation_index": 0.6,
+     "mean_severity": 3.825,
+     "distinct_months_with_demand": 16,
+     "demand_count": 40
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.2084830774509125,
+     "persistence": 3.833213344056216,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 499.13067086939554
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.8954,
+    79.74200000000005
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-munagala-drainage-00",
+   "rank": 48,
+   "project_title": "Storm water drainage works - Munagala",
+   "category": "drainage",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Munagala"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 21000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 495.75544696410026,
+   "justification": "50 citizen reports about drainage in Munagala, across 11 separate months, at a mean severity of 4.1 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "కాలువ పూడుకుపోయింది, చాలా దుర్వాసన వస్తోంది",
+      "excerpt_en": "The drain is clogged, a very foul smell is coming.",
+      "language": "te",
+      "channel": "web",
+      "month": "2026-07"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     },
+     {
+      "excerpt": "వర్షం పడితే ఇళ్లలోకి నీరు వస్తుంది",
+      "excerpt_en": "When it rains, water enters into houses.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-07"
+     },
+     {
+      "excerpt": "మా వీధిలో మురుగు కాలువ లేదు, ప్రతి వర్షానికి నీరు నిలుస్తుంది",
+      "excerpt_en": "There is no drainage canal in our street, water stagnates whenever it rains.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-07"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 21000,
+     "deprivation_index": 0.59,
+     "mean_severity": 4.14,
+     "distinct_months_with_demand": 11,
+     "demand_count": 50
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.690315371796359,
+     "persistence": 3.4849066497880004,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 495.75544696410026
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.051400000000022,
+    79.83570000000006
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mothey-road-00",
+   "rank": 49,
+   "project_title": "Road resurfacing and widening - Mothey",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mothey"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 24000,
+   "delivery_status": "unknown",
+   "delivery_label": "Not assessed",
+   "score": 494.887461120413,
+   "justification": "123 citizen reports about road in Mothey, across 17 separate months, at a mean severity of 3.6 out of 5. The government record shows 5 prior sanction(s) for this problem in this ward, totalling Rs 2,000,000.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "4 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "सड़क कच्ची है, बारिश में कीचड़ हो जाता है",
+      "excerpt_en": "The road is unpaved, it turns muddy in the rain.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "the road near the school has huge potholes, unsafe for children",
+      "excerpt_en": "the road near the school has huge potholes, unsafe for children",
+      "language": "en",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     },
+     {
+      "excerpt": "the road near the school has huge potholes, unsafe for children",
+      "excerpt_en": "the road near the school has huge potholes, unsafe for children",
+      "language": "en",
+      "channel": "web",
+      "month": "2026-01"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "web",
+      "month": "2025-10"
+     },
+     {
+      "excerpt": "పాఠశాల దగ్గర రోడ్డు పాడైంది, పిల్లలకు ప్రమాదం",
+      "excerpt_en": "The road near the school is damaged, posing a danger to children.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-09"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 24000,
+     "deprivation_index": 0.62,
+     "mean_severity": 3.5853658536585367,
+     "distinct_months_with_demand": 17,
+     "demand_count": 123
+    },
+    "past_sanctions": [
+     {
+      "work_id": "WS/MP771/2023-2024/56893",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56892",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": false,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56890",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56570",
+      "work_name": "Construction of roads, approach roads, link roads and pathways",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     },
+     {
+      "work_id": "WS/MP771/2023-2024/56444",
+      "work_name": "Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "sanctioned_amount_inr": 400000.0,
+      "sanction_date": "2023-12-05",
+      "portal_claimed_status": "Completed",
+      "assessed_delivery_status": "unknown",
+      "assessment_withheld": true,
+      "answers_this_demand": true
+     }
+    ],
+    "score_breakdown": {
+     "need": 5.088330801455728,
+     "persistence": 3.8903717578961645,
+     "delivery_status": "unknown",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 494.887461120413
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "4 sanctioned work(s) here received no delivery verdict - the work class is not visually verifiable, or the work is too small to resolve in the available imagery.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    17.168899999999955,
+    79.80309999999992
+   ]
+  },
+  {
+   "recommendation_id": "rec-nalgonda-mellacheruvu-road-00",
+   "rank": 50,
+   "project_title": "Road resurfacing and widening - Mellacheruvu",
+   "category": "road",
+   "location": {
+    "state": "Telangana",
+    "district": "Suryapet",
+    "block": null,
+    "ward": "Mellacheruvu"
+   },
+   "estimated_cost_inr": 400000.0,
+   "population_served": 26000,
+   "delivery_status": "no_prior_sanction",
+   "delivery_label": "No prior sanction",
+   "score": 494.24141408038463,
+   "justification": "130 citizen reports about road in Mellacheruvu, across 18 separate months, at a mean severity of 3.6 out of 5. The government record shows no prior sanction for this problem here.",
+   "caveats": [
+    "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+    "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+    "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+   ],
+   "is_sample_data": true,
+   "why": {
+    "citizen_evidence": [
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-03"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-06"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2026-08"
+     },
+     {
+      "excerpt": "రోడ్డు మీద పెద్ద గుంతలు ఉన్నాయి, ప్రమాదాలు జరుగుతున్నాయి",
+      "excerpt_en": "There are large potholes on the road, causing accidents.",
+      "language": "te",
+      "channel": "whatsapp",
+      "month": "2025-03"
+     },
+     {
+      "excerpt": "सड़क पर बड़े गड्ढे हैं, रोज़ कोई गिरता है",
+      "excerpt_en": "There are large potholes on the road, someone falls every day.",
+      "language": "hi",
+      "channel": "whatsapp",
+      "month": "2026-04"
+     }
+    ],
+    "demographic_weighting": {
+     "population_served": 26000,
+     "deprivation_index": 0.57,
+     "mean_severity": 3.6153846153846154,
+     "distinct_months_with_demand": 18,
+     "demand_count": 130
+    },
+    "past_sanctions": [],
+    "score_breakdown": {
+     "need": 5.012032552064784,
+     "persistence": 3.9444389791664403,
+     "delivery_status": "no_prior_sanction",
+     "delivery_multiplier": 1.0,
+     "estimated_cost_inr": 400000.0,
+     "final_score": 494.24141408038463
+    },
+    "caveats": [
+     "Demand data is synthetic sample data, clearly labelled (spec section 11).",
+     "No delivery verdict was reached for this recommendation. Nothing here claims a work was or was not built.",
+     "Population is the WARD population used as a catchment, not a surveyed beneficiary count, and must not be summed across recommendations."
+    ]
+   },
+   "map_point": [
+    16.919599999999974,
+    79.8192999999999
+   ]
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+  "$defs": {
+    "DeliveryEvidence": {
+      "description": "Output of S9. Why we believe a sanctioned work was or was not delivered.",
+      "properties": {
+        "work_id": {
+          "title": "Work Id",
+          "type": "string"
+        },
+        "class_supported": {
+          "description": "False for drains/culverts etc. If False, status MUST be UNKNOWN.",
+          "title": "Class Supported",
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/DeliveryStatus"
+        },
+        "work_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Work Class"
+        },
+        "imagery_before_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Imagery Before Uri"
+        },
+        "imagery_after_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Imagery After Uri"
+        },
+        "imagery_before_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Imagery Before Date"
+        },
+        "imagery_after_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Imagery After Date"
+        },
+        "imagery_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Imagery Provider"
+        },
+        "vision_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vision Model"
+        },
+        "reasoning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "citizen_photo_record_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citizen Photo Record Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "work_id",
+        "class_supported",
+        "status"
+      ],
+      "title": "DeliveryEvidence",
+      "type": "object"
+    },
+    "DeliveryStatus": {
+      "description": "Outcome of the delivery-evidence layer (spec section 4).\n\nThe distinction that IS the product: a ward whose problem persists AFTER money was\nsanctioned is not \"already covered\". It is funded-but-undelivered, and it rises.",
+      "enum": [
+        "no_prior_sanction",
+        "delivered_resolved",
+        "delivered_persists",
+        "not_visible_persists",
+        "unknown"
+      ],
+      "title": "DeliveryStatus",
+      "type": "string"
+    },
+    "DemandCategory": {
+      "enum": [
+        "drainage",
+        "road",
+        "water_supply",
+        "sanitation",
+        "street_lighting",
+        "health",
+        "education",
+        "electricity",
+        "public_transport",
+        "other"
+      ],
+      "title": "DemandCategory",
+      "type": "string"
+    },
+    "LocationRef": {
+      "description": "Where something is. Ward is the public granularity ceiling (spec section 6).",
+      "properties": {
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "district": {
+          "title": "District",
+          "type": "string"
+        },
+        "block": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block"
+        },
+        "ward": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ward"
+        },
+        "locality_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locality Text"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "geo_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Geo Confidence",
+          "type": "number"
+        },
+        "location_uncertain": {
+          "default": false,
+          "title": "Location Uncertain",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "district"
+      ],
+      "title": "LocationRef",
+      "type": "object"
+    },
+    "ScoreBreakdown": {
+      "description": "Every term in the score, exposed. Spec section 4: no black-box scores.",
+      "properties": {
+        "need": {
+          "title": "Need",
+          "type": "number"
+        },
+        "persistence": {
+          "title": "Persistence",
+          "type": "number"
+        },
+        "delivery_status": {
+          "$ref": "#/$defs/DeliveryStatus"
+        },
+        "delivery_multiplier": {
+          "title": "Delivery Multiplier",
+          "type": "number"
+        },
+        "estimated_cost_inr": {
+          "title": "Estimated Cost Inr",
+          "type": "number"
+        },
+        "final_score": {
+          "title": "Final Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "need",
+        "persistence",
+        "delivery_status",
+        "delivery_multiplier",
+        "estimated_cost_inr",
+        "final_score"
+      ],
+      "title": "ScoreBreakdown",
+      "type": "object"
+    },
+    "WhyPanel": {
+      "description": "Spec section 7 view 3, and the product's credibility.\n\nNot a nice-to-have. Every recommendation must be traceable to the citizen evidence that\nproduced it - `citizen_evidence` being non-empty is asserted in the S8 property tests.",
+      "properties": {
+        "citizen_evidence": {
+          "description": "Anonymised excerpts: record_id, excerpt, language, received_at",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Citizen Evidence",
+          "type": "array"
+        },
+        "demographic_weighting": {
+          "additionalProperties": true,
+          "title": "Demographic Weighting",
+          "type": "object"
+        },
+        "past_sanctions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Past Sanctions",
+          "type": "array"
+        },
+        "delivery_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "score_breakdown": {
+          "$ref": "#/$defs/ScoreBreakdown"
+        },
+        "justification_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Gemini-generated plain-language justification.",
+          "title": "Justification Text"
+        },
+        "caveats": {
+          "description": "Honesty surface: sample data, unverifiable work class, low geo confidence.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score_breakdown"
+      ],
+      "title": "WhyPanel",
+      "type": "object"
+    }
+  },
+  "description": "Output of S8. One costed, ranked, justified project.",
+  "properties": {
+    "recommendation_id": {
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "rank": {
+      "title": "Rank",
+      "type": "integer"
+    },
+    "cluster_id": {
+      "title": "Cluster Id",
+      "type": "string"
+    },
+    "project_title": {
+      "title": "Project Title",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/DemandCategory"
+    },
+    "location": {
+      "$ref": "#/$defs/LocationRef"
+    },
+    "estimated_cost_inr": {
+      "title": "Estimated Cost Inr",
+      "type": "number"
+    },
+    "population_served": {
+      "title": "Population Served",
+      "type": "integer"
+    },
+    "delivery_status": {
+      "$ref": "#/$defs/DeliveryStatus"
+    },
+    "delivery_label": {
+      "default": "",
+      "title": "Delivery Label",
+      "type": "string"
+    },
+    "score": {
+      "title": "Score",
+      "type": "number"
+    },
+    "why": {
+      "$ref": "#/$defs/WhyPanel"
+    },
+    "is_sample_data": {
+      "default": false,
+      "title": "Is Sample Data",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "recommendation_id",
+    "rank",
+    "cluster_id",
+    "project_title",
+    "category",
+    "location",
+    "estimated_cost_inr",
+    "population_served",
+    "delivery_status",
+    "score",
+    "why"
+  ],
+  "title": "Recommendation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundtruth.dev/schema/0.1.0/recommendation.schema.json"
+}

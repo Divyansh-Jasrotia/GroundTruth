@@ -1,0 +1,21 @@
+# Prototype stack - FREE SERVICES ONLY. Nothing here requires a billing account.
+# See DEVIATIONS.md for the paid services each of these replaces.
+
+# S1 contracts + spine (spine must run offline, with no key at all)
+pydantic>=2.7
+pyyaml>=6.0
+pytest>=8.0
+
+# S4/S5/S9 - Gemini via a free AI Studio key (no card, no GCP project)
+google-genai>=0.3.0
+
+# S7 fusion - DuckDB replaces BigQuery. Same SQL, runs locally, no billing.
+duckdb>=1.0
+
+# S11 - FastAPI serves the API and the built React console on Hugging Face Spaces
+fastapi>=0.115
+uvicorn>=0.30
+
+# httpx2: drop-in replacement for httpx required by starlette's TestClient (silences
+# StarletteDeprecationWarning that fires on every test run)
+httpx2>=0.28
