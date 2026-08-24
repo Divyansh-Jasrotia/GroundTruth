@@ -1,10 +1,9 @@
 ---
 title: GroundTruth
-emoji: "🛰"
-colorFrom: green
-colorTo: gray
-sdk: docker
-app_port: 7860
+emoji: 🛰️
+colorFrom: blue
+colorTo: indigo
+sdk: static
 pinned: false
 license: apache-2.0
 ---
